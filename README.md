@@ -36,5 +36,6 @@ python -m unittest discover -s tests -v
 | --- | --- |
 | [運用手順](docs/operations.md) | セットアップ、Actions、欠号補完・再生成、障害対応、Pages・ローカル確認 |
 | [技術・データ仕様](docs/technical.md) | 検索語・除外・関連性判定、保存形式、検索、レビュー生成と検証 |
+| [変更履歴](CHANGELOG.md) | 主要な変更と現在の到達点。バージョン・タグ・Releasesは使っていない |
 | [改善・機能追加案](docs/feature-ideas.md) | 将来の提案。実装済み機能の仕様書とは区別 |
 | [PLaMo W42比較PoC](experiments/plamo-w42/README.md) | 独立した実験の手順と[比較評価](experiments/plamo-w42/evaluation.md) |
