@@ -495,8 +495,7 @@ class RepoLayout(unittest.TestCase):
         text = (ROOT / ".github/workflows/monthly.yml").read_text(encoding="utf-8")
         wf = yaml.safe_load(text)
         triggers = wf.get(True, wf.get("on"))
-        self.assertEqual(set(triggers), {"schedule", "workflow_dispatch"})
-        self.assertEqual(triggers["schedule"], [{"cron": "23 0 1-3 * *"}])  # 毎月1〜3日 JST 9:23
+        self.assertEqual(set(triggers), {"workflow_dispatch"})  # 月刊は定期実行を停止し、手動のみ
         self.assertEqual(set(triggers["workflow_dispatch"]["inputs"]), {"month", "regenerate"})
         self.assertEqual(wf["permissions"], {"contents": "write"})
         weekly_wf = yaml.safe_load((ROOT / ".github/workflows/weekly.yml").read_text(encoding="utf-8"))
@@ -509,7 +508,7 @@ class RepoLayout(unittest.TestCase):
         for forbidden in ("BRAVE_API_KEY", "JEV_API_KEY", "${{ inputs.month }}\""):
             self.assertNotIn(forbidden, text)
 
-    def test_monthly_workflow_arguments_preserve_schedule_and_manual_behavior(self):
+    def test_monthly_workflow_arguments_preserve_manual_behavior(self):
         import yaml
         wf = yaml.safe_load((ROOT / ".github/workflows/monthly.yml").read_text())
         triggers = wf.get(True, wf.get("on"))
@@ -525,7 +524,7 @@ class RepoLayout(unittest.TestCase):
         # Exercise the actual workflow shell without invoking Python or any API.
         stub = 'python() { printf "%s\\n" "$@"; }\n'
         for month, regenerate, expected in (
-            ("", "", []),  # schedule has no dispatch inputs
+            ("", "", []),  # 手動入力の空文字列でも対象は既定月
             ("", "false", []),
             ("2026-10", "false", ["--month", "2026-10"]),
             ("2026-10", "true", ["--month", "2026-10", "--force"]),
