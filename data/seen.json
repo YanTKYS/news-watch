@@ -80,6 +80,9 @@
   "https://ascii.jp/elem/000/004/456/4456440?rss=": {
     "first_seen": "2026-12-01"
   },
+  "https://ascii.jp/elem/000/004/457/4457974?rss=": {
+    "first_seen": "2026-12-04"
+  },
   "https://aws.amazon.com/jp/solutions/case-studies/misawa-city": {
     "first_seen": "2026-09-30"
   },
@@ -125,6 +128,9 @@
   "https://enterprisezine.jp/news/detail/25575": {
     "first_seen": "2026-12-01"
   },
+  "https://exawizards.com/column/article/ai-article/ai-generated-meeting-minutes": {
+    "first_seen": "2026-12-04"
+  },
   "https://exawizards.com/column/article/generative-ai-for-business": {
     "first_seen": "2026-12-03"
   },
@@ -136,6 +142,9 @@
   },
   "https://fixer.co.jp/news/2026/09/2026_0925_001_masking_app": {
     "first_seen": "2026-09-30"
+  },
+  "https://gembashift.com/blog/gunma-ai-government": {
+    "first_seen": "2026-12-04"
   },
   "https://genai-ai.co.jp/ai-kanri/blog/cc-ai-guidelines-overview": {
     "first_seen": "2026-11-12"
@@ -604,6 +613,9 @@
   },
   "https://www.digital-gyosei.com/post/2026-11-12-news-miyakonojo-jichitaiaizevo": {
     "first_seen": "2026-11-12"
+  },
+  "https://www.digital-gyosei.com/post/2026-12-04-news-asahikawa-m-solutions": {
+    "first_seen": "2026-12-04"
   },
   "https://www.digital.go.jp/policies/genai": {
     "first_seen": "2026-10-03"
