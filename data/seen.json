@@ -80,6 +80,9 @@
   "https://ascii.jp/elem/000/004/456/4456440?rss=": {
     "first_seen": "2026-12-01"
   },
+  "https://ascii.jp/elem/000/004/457/4457943?rss=": {
+    "first_seen": "2026-12-05"
+  },
   "https://ascii.jp/elem/000/004/457/4457974?rss=": {
     "first_seen": "2026-12-04"
   },
@@ -172,6 +175,9 @@
   },
   "https://ja.wikipedia.org/wiki/DX%E3%82%A2%E3%83%B3%E3%83%86%E3%83%8A": {
     "first_seen": "2026-09-30"
+  },
+  "https://japan-ai.co.jp/media/1234": {
+    "first_seen": "2026-12-05"
   },
   "https://japan.co.jp/reports/kumagaya-city-ai-agents-municipal-government-digital-transformation-2026.html": {
     "first_seen": "2026-12-03"
@@ -464,6 +470,9 @@
   "https://prtimes.jp/main/html/rd/p/000000425.000132312.html": {
     "first_seen": "2026-11-24"
   },
+  "https://prtimes.jp/main/html/rd/p/000000426.000132312.html": {
+    "first_seen": "2026-12-05"
+  },
   "https://prtimes.jp/main/html/rd/p/000000428.000132312.html": {
     "first_seen": "2026-11-27"
   },
@@ -472,6 +481,12 @@
   },
   "https://prtimes.jp/main/html/rd/p/000000431.000132312.html": {
     "first_seen": "2026-11-30"
+  },
+  "https://prtimes.jp/main/html/rd/p/000000436.000132312.html": {
+    "first_seen": "2026-12-05"
+  },
+  "https://prtimes.jp/main/html/rd/p/000000439.000132312.html": {
+    "first_seen": "2026-12-05"
   },
   "https://prtimes.jp/main/html/rd/p/000000527.000007306.html": {
     "first_seen": "2026-10-15"
