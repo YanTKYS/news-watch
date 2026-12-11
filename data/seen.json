@@ -131,6 +131,9 @@
   "https://ds-b.jp/dsmagazine/chatbot/recommended-for-local-government": {
     "first_seen": "2026-10-01"
   },
+  "https://ds-b.jp/dsmagazine/chatbot/recommended-for-social-welfare-councils": {
+    "first_seen": "2026-12-11"
+  },
   "https://dschatbot.ai/jichitai-chatbot": {
     "first_seen": "2026-12-07"
   },
@@ -226,6 +229,9 @@
   },
   "https://kn.itmedia.co.jp/kn/article/2611/05/2000002880": {
     "first_seen": "2026-11-05"
+  },
+  "https://kn.itmedia.co.jp/kn/article/2612/11/2000003928": {
+    "first_seen": "2026-12-11"
   },
   "https://koubo.jp/article/148041": {
     "first_seen": "2026-12-08"
