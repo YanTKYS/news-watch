@@ -474,6 +474,42 @@ function paragraphsOf(parent, texts, className) {
   for (const t of texts) parent.appendChild(el("p", className, t));
 }
 
+// 見出し・出典へ移動する。URLのハッシュは表示状態の復元に使うため変えず、移動先の見出しへフォーカスを渡す。
+function jumpTo(target) {
+  target.tabIndex = -1;
+  target.scrollIntoView({ block: "start" });
+  target.focus({ preventScroll: true });
+}
+
+function tocButton(className, text, target, label) {
+  const b = el("button", className, text);
+  b.type = "button";
+  if (label) b.setAttribute("aria-label", label);
+  b.addEventListener("click", () => jumpTo(target));
+  return b;
+}
+
+// 既存の見出し（概況・各トピック・まとめ）と、各トピックの出典へ移動する一覧。新しい文言や情報は足さない。
+function buildToc(items) {
+  const nav = el("nav", "review-toc");
+  nav.setAttribute("aria-label", "この号の見出し");
+  const details = el("details");
+  details.open = window.matchMedia("(min-width: 1060px)").matches; // 広い画面では開いた状態で右に置く
+  details.appendChild(el("summary", "", "見出しへ移動"));
+  const ul = el("ul");
+  for (const item of items) {
+    const li = el("li");
+    const row = el("div", "toc-row");
+    row.appendChild(tocButton("toc-main", item.text, item.target));
+    if (item.sources) row.appendChild(tocButton("toc-sources", "出典", item.sources, `${item.text}の出典`));
+    li.appendChild(row);
+    ul.appendChild(li);
+  }
+  details.appendChild(ul);
+  nav.appendChild(details);
+  return nav;
+}
+
 function renderReview(cfg, entry, review) {
   const article = el("article", "weekly");
   const head = el("header", "weekly-head");
@@ -481,12 +517,17 @@ function renderReview(cfg, entry, review) {
   head.appendChild(el("h2", "", cfg.title(entry[cfg.key])));
   head.appendChild(el("p", "weekly-period", `対象期間：${review.period || rangeLabel(entry.start, entry.end)}（この期間に取得した記事が対象）`));
   article.appendChild(head);
+  const body = el("div", "review-main");
+  const toc = []; // 見出しへの移動先 { text, target, sources? }
 
   if (review.overview.length) {
     const sec = el("section", "weekly-section");
-    sec.appendChild(el("h3", "", review.headings.overview));
+    const h = el("h3", "", review.headings.overview);
+    h.id = "review-overview";
+    toc.push({ text: review.headings.overview, target: h });
+    sec.appendChild(h);
     paragraphsOf(sec, review.overview);
-    article.appendChild(sec);
+    body.appendChild(sec);
   }
 
   if (review.topics.length) {
@@ -494,7 +535,11 @@ function renderReview(cfg, entry, review) {
     sec.appendChild(el("h3", "", review.headings.topics));
     review.topics.forEach((topic, i) => {
       const block = el("section", "topic");
-      block.appendChild(el("h4", "topic-title", `${i + 1}. ${topic.title}`));
+      const topicHeading = el("h4", "topic-title", `${i + 1}. ${topic.title}`);
+      topicHeading.id = `review-topic-${i + 1}`;
+      const tocItem = { text: topicHeading.textContent, target: topicHeading };
+      toc.push(tocItem);
+      block.appendChild(topicHeading);
       paragraphsOf(block, topic.body);
       if (topic.implication.length) {
         const imp = el("div", "implication");
@@ -505,7 +550,10 @@ function renderReview(cfg, entry, review) {
       const links = topic.sources.map((s) => ({ title: s.title, url: safeUrl(s.url) })).filter((s) => s.url);
       if (links.length) {
         const src = el("div", "sources");
-        src.appendChild(el("p", "sources-label", "出典"));
+        const label = el("p", "sources-label", "出典");
+        label.id = `review-sources-${i + 1}`;
+        tocItem.sources = label;
+        src.appendChild(label);
         const ul = el("ul");
         for (const s of links) {
           const a = el("a", "", s.title || s.url);
@@ -521,21 +569,26 @@ function renderReview(cfg, entry, review) {
       }
       sec.appendChild(block);
     });
-    article.appendChild(sec);
+    body.appendChild(sec);
   }
 
   if (review.closing.length) {
     const sec = el("section", "weekly-section");
-    sec.appendChild(el("h3", "", review.headings.closing));
+    const h = el("h3", "", review.headings.closing);
+    h.id = "review-closing";
+    toc.push({ text: review.headings.closing, target: h });
+    sec.appendChild(h);
     paragraphsOf(sec, review.closing);
-    article.appendChild(sec);
+    body.appendChild(sec);
   }
 
   if (review.notes.length) {
     const foot = el("footer", "weekly-notes");
     paragraphsOf(foot, review.notes);
-    article.appendChild(foot);
+    body.appendChild(foot);
   }
+  if (review.topics.length) article.appendChild(buildToc(toc)); // 長い号のみ。本文の前に置く
+  article.appendChild(body);
   content.replaceChildren(article);
   finishRender();
 }
