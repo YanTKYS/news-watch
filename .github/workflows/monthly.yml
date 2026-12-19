@@ -32,11 +32,11 @@ jobs:
     timeout-minutes: 10
     steps:
       # 待機中に週刊がpushした内容も材料にできるよう、トリガー時点ではなく実行時点のブランチ先頭を取得する
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip

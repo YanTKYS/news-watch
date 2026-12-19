@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -50,7 +50,7 @@ jobs:
         run: python scripts/plamo_weekly_poc.py --execute --spec-confirmed --run-name "actions-${{ github.run_id }}-${{ github.run_attempt }}"
       - name: Collect safe comparison artifacts even on API failure
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: plamo-w42-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
