@@ -26,10 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Prepare and compare both fixed inputs
@@ -71,7 +71,7 @@ jobs:
         run: python scripts/w43_batch_compare.py summarize --run-name "actions-${{ github.run_id }}-${{ github.run_attempt }}"
       - name: Collect both providers and comparison table
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: w43-comparison-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
