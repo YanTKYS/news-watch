@@ -152,6 +152,12 @@
   "https://dx.moonring.net/archives/1477": {
     "first_seen": "2026-10-31"
   },
+  "https://dxmagazine.jp/news/2669ko204": {
+    "first_seen": "2026-12-24"
+  },
+  "https://dxnavi.com/generative-ai-adoption-guide": {
+    "first_seen": "2026-12-24"
+  },
   "https://enterprisezine.jp/news/detail/25575": {
     "first_seen": "2026-12-01"
   },
@@ -329,6 +335,12 @@
   "https://news.dellows.jp/1650447": {
     "first_seen": "2026-12-16"
   },
+  "https://news.dellows.jp/1825388": {
+    "first_seen": "2026-12-24"
+  },
+  "https://news.dellows.jp/1825508": {
+    "first_seen": "2026-12-24"
+  },
   "https://news.infoseek.co.jp/article/prtimes_000005965_000054842": {
     "first_seen": "2026-10-28"
   },
@@ -358,6 +370,9 @@
   },
   "https://news.toremaga.com/economy/research/4417666.html": {
     "first_seen": "2026-12-19"
+  },
+  "https://news.toremaga.com/nation/area/4427337.html": {
+    "first_seen": "2026-12-24"
   },
   "https://news.toremaga.com/politics/admini/4400480.html": {
     "first_seen": "2026-12-09"
@@ -472,6 +487,9 @@
   },
   "https://prtimes.com/main/html/rd/p/000000296.000137731.html": {
     "first_seen": "2026-12-23"
+  },
+  "https://prtimes.com/main/html/rd/p/000000460.000132312.html": {
+    "first_seen": "2026-12-24"
   },
   "https://prtimes.com/main/html/rd/p/000000964.000052170.html": {
     "first_seen": "2026-12-22"
@@ -698,14 +716,23 @@
   "https://topics.smt.docomo.ne.jp/amp/article/www_watch/trend/www_watch-2144203": {
     "first_seen": "2026-09-30"
   },
+  "https://trends.codecamp.jp/blogs/media/feature-gdx-public-private-collaboration-windows-news-matome": {
+    "first_seen": "2026-12-24"
+  },
   "https://trends.codecamp.jp/blogs/media/feature-municipal-procedure-digitalization-methods-news-matome": {
     "first_seen": "2026-10-09"
+  },
+  "https://trends.codecamp.jp/blogs/media/feature-municipal-resident-voice-genai-ops-news-matome": {
+    "first_seen": "2026-12-24"
   },
   "https://trends.codecamp.jp/blogs/media/news-prt-132312-415": {
     "first_seen": "2026-11-09"
   },
   "https://trends.codecamp.jp/blogs/media/news-prt-132312-442": {
     "first_seen": "2026-12-10"
+  },
+  "https://trends.codecamp.jp/blogs/media/news-prt-132312-458": {
+    "first_seen": "2026-12-24"
   },
   "https://trends.codecamp.jp/blogs/media/news-prt-32702-641": {
     "first_seen": "2026-10-08"
