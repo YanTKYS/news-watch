@@ -4,7 +4,7 @@ news-watch の主要な変更と現在の到達点を記録する。使い方・
 
 ## この文書の方針
 
-- **バージョンは付けない。** タグ・GitHub Releases・バージョン番号は使っていない（2026-11-29時点で未作成）。変更は、マージ日（日本時間）を見出しにして新しい順に並べる。日付はマージ済みPRの履歴に基づく。
+- **バージョンは付けない。** タグ・GitHub Releases・バージョン番号は使っていない（2026-12-29時点で未作成）。変更は、マージ日（日本時間）を見出しにして新しい順に並べる。日付はマージ済みPRの履歴に基づく。
 - 対象はニュース収集・選定、レビュー生成方式、モデル・API、週刊／月刊の運用、閲覧画面の主要な変更。日次のニュース追加（`collect news`）・週次／月次の生成物コミット・軽微な修正・文書の体裁修正は載せない。
 - 方式の位置づけを次の語で区別する。
   - **採用**：本番の処理に反映された。
@@ -13,7 +13,7 @@ news-watch の主要な変更と現在の到達点を記録する。使い方・
 - PR・Issueの番号は GitHub 上の参照先。履歴で裏付けられない事項は記載しない。
 - **更新の運用**：収集・選定・生成方式、モデル・API、週刊／月刊の運用、閲覧画面に関わる主要な変更のPRで、この文書も同時に更新する。
 
-## 現在の到達点（2026-11-29時点）
+## 現在の到達点（2026-12-29時点）
 
 詳細は[技術・データ仕様](docs/technical.md)と[運用手順](docs/operations.md)を正本とする。
 
@@ -22,13 +22,17 @@ news-watch の主要な変更と現在の到達点を記録する。使い方・
 | 日刊収集 | Brave Search APIで検索し、除外設定と既知URLの排除を経て`logs/`に保存。Jevによる関連性判定は任意で、未設定・障害時は除外せず保存する |
 | 同一話題の検出 | タイトル類似度による候補検出。**観測のみ**で記事は削除・非表示にしない |
 | 週刊レビュー | PLaMo `plamo-3.1-prime`（2026-11-03から） |
-| 月刊レビュー | Gemini（既定 `gemini-3.8-flash`、`GEMINI_MODEL`で変更可） |
+| 月刊レビュー | **定期生成は停止（2026-12-04から）**。手動実行のみで、Geminiを使う（既定 `gemini-3.8-flash`、`GEMINI_MODEL`で変更可。2026-11号は`gemini-3.6-flash`で生成） |
 | 閲覧 | GitHub Pagesの静的サイト「自治体DX Watch」。日刊・週刊・月刊、日刊の全期間検索、URLによる表示状態の復元 |
 | 未採用の検証 | Sarashina（GitHub ActionsからのAPI呼び出しがHTTP 403） |
 
 ## 2026-12-13
 
 - **閲覧**：週刊・月刊レビューの読み方を整えた。明朝体の本文・1行約36字・行間2倍・段落間1行分、配色の変更、既存の見出し・出典へ移動する一覧を追加した。記事内容・生成・データは変更していない。（[Issue #43](https://github.com/YanTKYS/news-watch/issues/43)）
+
+## 2026-12-04
+
+- **月刊の運用**：月刊レビューの定期自動生成を停止し、手動実行のみにした。障害が続いているためではなく、利用価値を踏まえた判断。過去の月刊レビュー・閲覧画面・生成処理は残し、日刊・週刊の定期実行は変えていない。（[PR #42][pr42]、[Issue #41][issue41]）
 
 ## 2026-11-08
 
@@ -49,7 +53,8 @@ news-watch の主要な変更と現在の到達点を記録する。使い方・
 
 ## 2026-10-24
 
-- UI・機能追加・運用改善の案を[改善・機能追加案](docs/feature-ideas.md)に整理した。実装済み機能ではなく提案の文書。（[PR #18][pr18]）
+- UI・機能追加・運用改善の案を[改善・機能追加案](https://github.com/YanTKYS/news-watch/blob/a4f8589999033024267ddcc9da12a39a34202b57/docs/feature-ideas.md)に整理した。実装済み機能ではなく提案の文書。（[PR #18][pr18]）
+  - この文書は後に廃止し、提案の管理をGitHub Issuesへ移した。リンク先は廃止前のコミット。（[Issue #49][issue49]）
 
 ## 2026-10-17〜10-20　週刊・月刊レビューと検索の追加
 
@@ -108,6 +113,7 @@ news-watch の主要な変更と現在の到達点を記録する。使い方・
 [pr34]: https://github.com/YanTKYS/news-watch/pull/34
 [pr35]: https://github.com/YanTKYS/news-watch/pull/35
 [pr37]: https://github.com/YanTKYS/news-watch/pull/37
+[pr42]: https://github.com/YanTKYS/news-watch/pull/42
 [issue19]: https://github.com/YanTKYS/news-watch/issues/19
 [issue22]: https://github.com/YanTKYS/news-watch/issues/22
 [issue24]: https://github.com/YanTKYS/news-watch/issues/24
@@ -116,3 +122,5 @@ news-watch の主要な変更と現在の到達点を記録する。使い方・
 [issue31]: https://github.com/YanTKYS/news-watch/issues/31
 [issue33]: https://github.com/YanTKYS/news-watch/issues/33
 [issue36]: https://github.com/YanTKYS/news-watch/issues/36
+[issue41]: https://github.com/YanTKYS/news-watch/issues/41
+[issue49]: https://github.com/YanTKYS/news-watch/issues/49

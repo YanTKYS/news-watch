@@ -1,5 +1,7 @@
 # W42比較結果・評価記録
 
+> **注記（2026-12-29追記）**：以下は2026-10-28時点の記録です。週刊の本番は2026-11-03にPLaMo 3.1 Primeへ切り替わりました（[経緯](../w43-api-compare/evaluation.md)）。現行の運用は[運用手順](../../docs/operations.md)を参照してください。
+
 記録日：2026-10-28（日本時間）  
 対象Issue：[ #19：PLaMo API検証](https://github.com/YanTKYS/news-watch/issues/19)
 
