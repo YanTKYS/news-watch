@@ -15,21 +15,21 @@ GitHub Actionsで運用する場合は、リポジトリの **Settings → Secre
 
 キーはコード・設定ファイル・ログに書かない。ローカル実行では必要なキーを同名の環境変数として安全に設定する。GitHub ActionsのSecretとローカルの環境変数は自動では共有されない。
 
-週刊は `plamo-3.1-prime` 固定で、`GEMINI_API_KEY` / `GEMINI_MODEL` は参照しない。月刊は従来どおりGeminiを使い、同じ設定画面の **Variables** のRepository variable `GEMINI_MODEL` を参照する。未設定時は `gemini-3.8-flash`（[weekly.py](../scripts/weekly.py) に残す月刊用 `DEFAULT_MODEL`）。週刊の切替時に既存のRepository variableは変更しない。どちらも別モデルへの自動切り替えはない。
+週刊は `plamo-3.1-prime` 固定で、`GEMINI_API_KEY` / `GEMINI_MODEL` は参照しない。月刊は従来どおりGeminiを使い、同じ設定画面の **Variables** のRepository variable `GEMINI_MODEL` を参照する。未設定時は `gemini-3.8-flash`（[weekly.py](../scripts/weekly.py) に残す月刊用 `DEFAULT_MODEL`）。直近の月刊（2026-11号、2026-12-04生成）の生成モデルは `gemini-3.6-flash` で、既定値とは異なる。手動実行の前に `GEMINI_MODEL` の現在値を確認し、使用したモデルはSummaryと生成物の末尾で確認する。どちらも別モデルへの自動切り替えはない。
 
 ## 定期実行と手動実行
 
-時刻は日本時間（JST）の目安。GitHub Actionsのスケジュールは遅延することがある。日刊・週刊のトリガーは `schedule` と `workflow_dispatch`、月刊は `workflow_dispatch` のみで、PRでは実行しない。
+時刻は日本時間（JST）の設定値。GitHub Actionsのスケジュールは遅延し、2026年12月は日刊・週刊とも、おおむね予定の3時間以上後にcommitされ、日付をまたいだとみられる日もある。予定時刻に更新がないだけでは失敗と判断せず、Actionsの実行履歴を確認する。記事の取得日と、対象を省略したときの週・月は、予定時刻ではなく実行時点の日本時間の日付で決まる。日刊・週刊のトリガーは `schedule` と `workflow_dispatch`、月刊は `workflow_dispatch` のみで、PRでは実行しない。
 
 | Actionsの名前 | 定期実行（JST） | Run workflowの入力 | 定義 |
 | --- | --- | --- | --- |
-| `Collect news` | 毎日7:17頃 | なし | [collect.yml](../.github/workflows/collect.yml) |
-| `Weekly review` | 毎週月曜8:29頃 | `week`、`regenerate` | [weekly.yml](../.github/workflows/weekly.yml) |
+| `Collect news` | 毎日7:17 | なし | [collect.yml](../.github/workflows/collect.yml) |
+| `Weekly review` | 毎週月曜8:29 | `week`、`regenerate` | [weekly.yml](../.github/workflows/weekly.yml) |
 | `Monthly review` | **停止（手動実行のみ）** | `month`、`regenerate` | [monthly.yml](../.github/workflows/monthly.yml) |
 
 手動実行は **Actions → 対象ワークフロー → Run workflow**。公開データを更新する通常運用では `main` を選ぶ。ワークフローは変更した出力をcommit・pushする。日刊は新着がなくても、拒否キャッシュや検索インデックスに差分があればcommitすることがある。
 
-週刊・月刊は共通のconcurrency group `reviews` で直列に実行する。月刊を手動実行した場合はジョブ実行時のブランチ先頭を取得し、その時点で存在する週刊を参照する。日刊は別グループで動き、レビュー側はpush前の `git pull --rebase` で先行更新を取り込む。
+週刊・月刊は共通のconcurrency group `reviews` で直列に実行する。月刊を手動実行した場合はジョブ実行時のブランチ先頭を取得し、その時点で存在する週刊を参照する。日刊は別グループで動き、レビュー側はpush前の `git pull --rebase` で先行更新を取り込む。日刊側は取り込まないため、収集中にレビューがpushされると日刊のpushが失敗することがある。
 
 ### 週刊の対象指定と欠号補完
 
@@ -38,25 +38,15 @@ GitHub Actionsで運用する場合は、リポジトリの **Settings → Secre
 - 生成済みの週は通常実行で上書きしない。上書きする場合だけ `regenerate=true` を使う。この場合、`week` 空欄なら前週を再生成し、欠号の自動選択は行わない。
 - 古い欠号が繰り返し失敗して新しい週へ進めない場合は、原因を調べたうえで新しい週を `week` 指定して実行できる。
 
-#### PLaMo切替後のW43・W44復旧と定期実行確認
-
-コードのPRでは実API起動・公開・Variable更新を行わない。マージ後にユーザーが以下を明示操作する。
-
-1. `PLAMO_API_KEY` のRepository Secretと利用枠を確認する。既存の `GEMINI_MODEL` は月刊用として変更しない。
-2. **Weekly review → Run workflow → main** で `week=2026-W43`、`regenerate=false` を指定し、1週だけ生成する。Summaryのモデルが `plamo-3.1-prime`、正常時API1回（限定再試行を含め最大2回）であることを確認する。
-3. `reviews/weekly/2026-W43.md` と `data/weeks.json` のcommit/push、公開サイトの `#weekly/2026-W43` 表示、内容と出典の整合を確認する。成功後、同じ手順で `week=2026-W44` を**別の手動実行**で生成し、保存・索引・Pagesの `#weekly/2026-W44` を確認する。既に生成済みならAPI0回でスキップし、必要性を確認せず `regenerate` を有効にしない。
-4. W43のPoC候補は構造検証に成功しているが、出典と説明の整合には確認事項がある。**Artifactのcandidateを無審査で公開へコピーしない。通常の手動生成で作り直す手順を優先する。** 新しい生成結果も構造検証だけで事実性を保証しないため、内容を確認する。
-5. **2026-11-09（月）JST 08:29頃の定期実行**を確認する。W43・W44の復旧後は対象2026-W45を想定するが、直近4週に他の欠号があれば従来どおり最古の未生成週が先になる。1回のActionsで最大1週の仕様は維持する。
-
-再失敗した場合だけHTTP・試行数・エラー概要を診断し、無条件の追加実行やGeminiへの自動フォールバックは行わない。月刊の設定・生成は別系統のまま維持する。
+手動生成の後は、Summaryのモデル・API回数・結果、`reviews/weekly/` と `data/weeks.json` のcommit、公開サイトの `#weekly/YYYY-Www` 表示、内容と出典の整合を確認する。構造・出典IDの検証に合格しても、記述の事実性は保証されない。
 
 ### 月刊の対象指定
 
 `month`（例: `2026-09`）を指定するとその月、空欄なら前月を対象とする。終了した月のみ指定できる。生成済みは通常スキップし、上書きする場合だけ `regenerate=true` を指定する。記事がない月はAPIを呼ばない。週刊のような複数月の自動欠号補完はない。
 
-**2026年12月4日から月刊レビューの自動生成を停止**した。定期実行（旧：毎月1〜3日）は行わず、既存の月刊レビューと公開サイトの閲覧機能は維持する。必要になった場合のみ **Actions → Monthly review → Run workflow** から明示的に手動実行する（Gemini API利用が発生する）。週刊・日刊の定期実行には影響しない。
+**2026年12月4日から月刊レビューの自動生成を停止**した。定期実行は行わず、既存の月刊レビューと公開サイトの閲覧機能は維持する。必要になった場合のみ **Actions → Monthly review → Run workflow** から明示的に手動実行する（Gemini API利用が発生する）。週刊・日刊の定期実行には影響しない。
 
-週刊が不足していても月刊は日刊から生成できる。ログの `Weekly reviews: 使用可能号数 of 対象号数 (missing: ...; daily logs are used instead)` で不足号を、`Weekly topics used` と生成物末尾の「参照した週刊レビュー」で実際に入力へ利用した件数を確認する。使用可能号数と利用件数は異なり、週刊の欠号だけで月刊の失敗とは判断しない。月刊の自動欠号補完は行わない。
+週刊が不足していても月刊は日刊から生成できる。ログの `Weekly reviews: 使用可能号数 of 対象号数 (missing: ...; daily logs are used instead)` で不足号を、`Weekly topics used` と生成物末尾の「参照した週刊レビュー」で実際に入力へ利用した件数を確認する。使用可能号数と利用件数は異なり、週刊の欠号だけで月刊の失敗とは判断しない。
 
 ## 実行結果と障害時の判断
 
@@ -78,10 +68,11 @@ Actionsのジョブログで成否を確認する。日刊は検索語数・API�
 | PLaMoで429・503等 | HTTPコード（429は `rate_limited`）をSummary/ログで確認。エラー本文は取得・転記しない。利用枠と提供元の状態を調べ、別モデルへ自動切替しない |
 | 429、5xx、タイムアウト | 上記の再試行結果とAPI側の利用枠・状態を確認し、無条件に実行を繰り返さない |
 | JSON・出典ID検証失敗、出力途中終了 | 新しいレビューは保存されない。エラー概要、対象記事、モデル設定を調べる。週刊のモデル不一致も保存せず、明示再生成の失敗時は既存のレビューを保持する。検証を無効にして保存しない |
+| 日刊の設定・`seen.json` の読み込み失敗 | APIを呼ばずに停止する。`config/queries.yml` の形式・検索語数を確認する。`seen.json` は削除・初期化せず、Gitの履歴から正常な版へ戻す |
 | Braveの検索失敗 | 一部の検索だけ失敗した場合は残りの収集を継続する。全検索失敗は実行失敗。新着0件と失敗を区別してログを確認 |
 | Jevの障害・未設定・上限到達 | 候補を除外せず保存して収集を継続する。Jev関連の警告と件数を確認 |
 | 検索インデックス更新失敗 | 日刊のcommitは継続するため、閲覧と検索に差が出ることがある。下記の再生成手順で差分を確認 |
-| commit/push失敗 | 生成と公開を区別し、ジョブログとリポジトリ上の保存状況を確認。APIを再実行する前に生成済み出力を確認 |
+| commit/push失敗 | 生成と公開を区別し、ジョブログとリポジトリ上の保存状況を確認。APIを再実行する前に生成済み出力を確認。日刊のpushに失敗した回の新着は `seen.json` にも残らないため、次回以降の検索に再び現れれば収集される |
 
 ## ローカルの準備と確認
 
@@ -125,4 +116,12 @@ python -m http.server 8000
 
 日刊・週刊・月刊の切り替えと日刊検索を確認し、終了時はCtrl+Cで止める。レビューの直接リンクは `#weekly/2026-W42`、`#monthly/2026-09` の形式。
 
-PLaMoの手動実行・Artifact・実測結果は[実験用README](../experiments/plamo-w42/README.md)と[比較評価](../experiments/plamo-w42/evaluation.md)を正本とし、本番の運用と分ける。
+## 過去の比較実験（PoC）
+
+本番の運用とは分ける。次のワークフローはいずれも手動専用で、既定の `execute=false` はAPIを呼ばない準備実行、`execute=true` は外部APIを呼び得る。指示なく実行しない。実行手順・結果は各実験フォルダを正本とし、記載内容は検証当時のもの。候補（`candidate.md`）を公開用レビューへコピーしない。
+
+| ワークフロー | 記録 | 結果 |
+| --- | --- | --- |
+| `PLaMo W42 PoC` | [手順](../experiments/plamo-w42/README.md)・[評価](../experiments/plamo-w42/evaluation.md) | 当時は本番に採用せず |
+| `W43 API comparison` | [手順](../experiments/w43-api-compare/README.md)・[評価](../experiments/w43-api-compare/evaluation.md) | 両モデル成功。その後、週刊をPLaMoへ切り替え |
+| `Sarashina 20261029 connectivity PoC` | [手順](../experiments/sarashina-20261029/README.md)・[評価](../experiments/sarashina-20261029/evaluation.md) | HTTP 403で未採用 |
